@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>ClipForge AI — Turn long videos into viral clips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>clipforge<span class="brand-ai">.ai</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span class="nav-icon">✳</span> Create clips</button>
+      <button class="nav-item" id="historyNav"><span class="nav-icon">◷</span> Recent projects <span class="soon">SOON</span></button>
+      <div class="side-bottom">
+        <div class="usage-card">
+          <div class="usage-top"><span>FREE WORKSPACE</span><span class="green-dot"></span></div>
+          <strong>Bring your own AI key</strong>
+          <p>Use Gemini's free API quota. No subscription required.</p>
+          <button id="openSettings" class="text-button">Configure API key <span>↗</span></button>
+        </div>
+        <div class="profile-row"><div class="avatar">F</div><div><b>My workspace</b><small>Personal plan</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <b>Create clips</b></div>
+        <div class="top-actions"><span class="status-pill"><i></i> All systems ready</span><button class="settings-btn" id="topSettings">⚙ <span>Settings</span></button></div>
+      </header>
+
+      <section class="welcome">
+        <div class="eyebrow"><span class="spark">✦</span> AI-POWERED VIDEO REPURPOSING</div>
+        <h1>Make every second<br><em>count.</em></h1>
+        <p class="intro">Turn long-form videos into scroll-stopping short clips.<br>Find the moments worth watching — automatically.</p>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel upload-panel">
+          <div class="panel-heading"><div><span class="step">01</span><h2>Upload your video</h2></div><span class="muted">MP4 · MOV · WEBM</span></div>
+          <div class="dropzone" id="dropzone">
+            <input id="videoInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska" hidden />
+            <div class="upload-symbol"><span>↑</span></div>
+            <h3>Drop your video here</h3>
+            <p>or <button id="browseBtn" class="inline-link">browse files</button> from your device</p>
+            <small>For this free MVP, keep videos under 100 MB and 10 minutes.</small>
+          </div>
+          <div class="file-preview hidden" id="filePreview">
+            <div class="file-thumb">▶</div><div class="file-meta"><b id="fileName">video.mp4</b><span id="fileInfo">0 MB · 00:00</span></div>
+            <button class="remove-file" id="removeFile" aria-label="Remove video">×</button>
+          </div>
+          <div class="auto-editor-fields">
+            <label for="instructions">YOUR EDITING INSTRUCTIONS</label>
+            <textarea id="instructions" rows="4" placeholder="Example: Pick the funniest and most exciting moments. Start each clip with a strong hook, remove pauses, keep the speaker centered, and use bold Arabic captions."></textarea>
+            <div class="asset-row">
+              <div class="asset-copy"><b>Attachments</b><small>Logo / reference images / background music</small></div>
+              <label class="asset-button" for="assetInput">＋ Add files</label>
+              <input id="assetInput" type="file" accept="image/png,image/jpeg,image/webp,audio/mpeg,audio/mp4,audio/wav,audio/aac" multiple hidden />
+            </div>
+            <div id="assetList" class="asset-list">No attachments added</div>
+            <div class="caption-row">
+              <label class="check-option"><input id="autoCaptions" type="checkbox" checked /> <span>Generate and burn captions automatically</span></label>
+              <select id="captionStyle" aria-label="Caption style"><option value="bold">Bold creator style</option><option value="minimal">Minimal clean</option><option value="highlight">High contrast</option></select>
+            </div>
+          </div>
+          <div class="options">
+            <div class="option"><label for="clipCount">NUMBER OF CLIPS</label><select id="clipCount"><option>3</option><option selected>5</option><option>7</option><option>10</option></select></div>
+            <div class="option"><label for="clipLength">CLIP LENGTH</label><select id="clipLength"><option value="30">Up to 30 sec</option><option value="45" selected>Up to 45 sec</option><option value="60">Up to 60 sec</option><option value="90">Up to 90 sec</option></select></div>
+            <div class="option"><label for="aspect">OUTPUT FORMAT</label><select id="aspect"><option value="9:16" selected>9:16 · TikTok / Reels</option><option value="original">Original ratio</option><option value="1:1">1:1 · Square</option></select></div>
+          </div>
+          <button class="primary-btn" id="generateBtn" disabled><span>✦</span> Create clips automatically <span class="btn-arrow">→</span></button>
+          <p class="privacy-note">🔒 Gemini analyzes your video. FFmpeg renders every clip and captions on your device. No paid rendering server.</p>
+        </div>
+
+        <div class="panel preview-panel">
+          <div class="panel-heading"><div><span class="step">02</span><h2>Clip preview</h2></div><span class="live-tag"><i></i> LIVE PREVIEW</span></div>
+          <div class="preview-empty" id="previewEmpty">
+            <div class="preview-frame"><div class="play-orb">▶</div><div class="frame-lines"></div><span class="frame-label">YOUR CLIPS WILL APPEAR HERE</span></div>
+            <p>Your best moments, ready for the feed.</p>
+          </div>
+          <div class="progress-wrap hidden" id="progressWrap">
+            <div class="progress-head"><b id="progressTitle">Getting things ready...</b><span id="progressPercent">0%</span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <p id="progressMessage">Waiting for your video</p>
+            <div class="progress-steps"><span class="active" id="stepUpload">01 Upload</span><span id="stepAnalyze">02 Analyze</span><span id="stepRender">03 Render</span></div>
+          </div>
+          <div id="results" class="results hidden"></div>
+        </div>
+      </section>
+
+      <footer><span>CLIPFORGE AI <b>•</b> EARLY ACCESS</span><span>Built for creators who move fast.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal">
+      <button class="modal-close" id="closeSettings">×</button>
+      <div class="eyebrow"><span class="spark">✦</span> CONNECT YOUR AI</div>
+      <h2>Free AI connection</h2>
+      <p>Connect a Gemini API key from Google AI Studio. The app uses the free tier where available. Your key stays in this browser tab and is never sent to our server.</p>
+      <label class="modal-label" for="apiKey">GEMINI API KEY</label>
+      <div class="key-field"><input id="apiKey" type="password" placeholder="Paste your Gemini API key" autocomplete="off"><button id="toggleKey">Show</button></div>
+      <a class="get-key" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Get a free Gemini API key ↗</a>
+      <div class="security-note">⚠️ No paid fallback is enabled. If your free quota runs out, the app stops and tells you. Do not publish your key or use this browser profile on a shared device. Google processes submitted video under your API plan's data terms.</div>
+      <button class="primary-btn" id="saveKey">Save key <span class="btn-arrow">→</span></button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
